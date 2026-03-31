@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Marketing & Copy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --warm-white: #fffdf9;
+      --sand: #e8dfd0;
+      --terracotta: #c2714a;
+      --terracotta-light: #d98b67;
+      --rust: #a8522e;
+      --brown: #5c3d2e;
+      --brown-light: #7a5544;
+      --charcoal: #2d2218;
+      --muted: #9a8070;
+      --ink: #3a2c20;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(250, 246, 240, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(194, 113, 74, 0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brown-light);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--terracotta);
+      transition: width 0.35s ease;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      gap: 4rem;
+      position: relative;
+    }
+
+    .hero-blob {
+      position: absolute;
+      top: -10%; right: -5%;
+      width: 55vw; height: 55vw;
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      background: radial-gradient(ellipse at 40% 40%, rgba(217, 139, 103, 0.18), rgba(194, 113, 74, 0.06));
+      pointer-events: none;
+      animation: blobDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes blobDrift {
+      0%   { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; transform: scale(1) rotate(0deg); }
+      100% { border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; transform: scale(1.05) rotate(4deg); }
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5.5vw, 5.2rem);
+      line-height: 1.05;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.4s;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-tagline {
+      font-family: 'Lora', serif;
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      font-style: italic;
+      color: var(--muted);
+      margin: 1.2rem 0 2.4rem;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.6s;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.8s;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--warm-white);
+      border: none;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--rust);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brown);
+      border: 1.5px solid var(--brown-light);
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    /* ── HERO IMAGE SIDE ── */
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 1.2s ease forwards 0.5s;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: 380px;
+      height: 460px;
+    }
+
+    .hero-photo-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--sand) 0%, rgba(217,139,103,0.3) 100%);
+      border-radius: 3px;
+      transform: rotate(3deg) translate(14px, 14px);
+    }
+
+    .hero-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #e8d5c4 0%, #d4b89e 60%, #c9a888 100%);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      overflow: hidden;
+    }
+
+    .hero-photo-placeholder::before {
+      content: '';
+      position: absolute;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent 60%);
+    }
+
+    .hero-photo-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-photo-label {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -18px; left: -18px;
+      background: var(--warm-white);
+      border: 1px solid var(--sand);
+      border-radius: 3px;
+      padding: 0.9rem 1.2rem;
+      box-shadow: 0 8px 28px rgba(92,61,46,0.12);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .hero-badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #7cb87c;
+      box-shadow: 0 0 0 3px rgba(124,184,124,0.25);
+    }
+
+    .hero-badge span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--brown);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 4rem;
+      margin: 1rem 0;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--sand), transparent);
+    }
+
+    .divider-icon {
+      color: var(--terracotta);
+      font-size: 1.1rem;
+      opacity: 0.6;
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 6rem 4rem;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--terracotta); }
+
+    .section-sub {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── WORK ── */
+    #work { background: var(--warm-white); }
+
+    .work-employer {
+      margin-bottom: 3.5rem;
+    }
+
+    .work-employer-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .work-employer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      white-space: nowrap;
+    }
+
+    .work-employer-line {
+      flex: 1;
+      height: 1px;
+      background: var(--sand);
+    }
+
+    /* ── WORK GRID ── */
+    .work-grid {
+      gap: 1.8rem;
+    }
+
+    .work-card {
+      background: var(--cream);
+      border: 1px solid rgba(194,113,74,0.12);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(92,61,46,0.12);
+    }
+
+    .work-card-thumb {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .work-card:hover .work-card-thumb::after { opacity: 0.08; }
+
+    .thumb-1 { background: linear-gradient(135deg, #e8d5bf, #d4a882); }
+    .thumb-2 { background: linear-gradient(135deg, #c9ddd4, #9dbfb1); }
+    .thumb-3 { background: linear-gradient(135deg, #d8c9e0, #b8a0c9); }
+    .thumb-4 { background: linear-gradient(135deg, #dde3c8, #b5c490); }
+    .thumb-5 { background: linear-gradient(135deg, #e0d0c5, #c8a898); }
+    .thumb-6 { background: linear-gradient(135deg, #cfd8e0, #9fb5c8); }
+
+    .work-card-body { padding: 1.4rem 1.6rem 1.8rem; }
+
+    .work-card-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .work-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .work-card-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .work-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: gap 0.25s;
+    }
+
+    .work-card-link:hover { gap: 0.7rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    #contact .section-label { color: var(--terracotta-light); }
+    #contact .section-title { color: var(--cream); }
+    #contact .section-sub { color: rgba(250,246,240,0.55); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-info-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250,246,240,0.4);
+    }
+
+    .contact-info-value {
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      color: rgba(250,246,240,0.85);
+    }
+
+    .contact-info-value a {
+      color: var(--terracotta-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-info-value a:hover { color: var(--cream); }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-field label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250,246,240,0.5);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(194,113,74,0.25);
+      border-radius: 2px;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+      resize: none;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(250,246,240,0.25); }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--terracotta-light);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .form-submit {
+      background: var(--terracotta);
+      color: var(--warm-white);
+      border: none;
+      padding: 1rem 2.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      align-self: flex-start;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .form-submit:hover {
+      background: var(--terracotta-light);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1e1510;
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      color: rgba(250,246,240,0.3);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(194,113,74,0.6);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.hidden {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+      .hero-visual { display: none; }
+      section { padding: 4rem 2rem; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .divider { padding: 0 2rem; }
+      footer { padding: 1.5rem 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .nav-links { display: none; }
+      .work-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Sarah Rutledge</div>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob"></div>
+
+    <div class="hero-text">
+      <p class="hero-eyebrow">Marketing Manager & Copywriter</p>
+      <h1 class="hero-name">
+        Hi, I'm<br><em>Sarah Rutledge.</em>
+      </h1>
+      <p class="hero-tagline">
+        Marketing manager and copywriter with experience in healthcare, higher ed, nonprofit, and wellness.
+      </p>
+      <div class="hero-cta">
+        <a href="#work" class="btn-primary">See My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-frame">
+        <div class="hero-photo-bg"></div>
+        <div class="hero-photo-placeholder">
+          <div class="hero-photo-icon">✦</div>
+          <span class="hero-photo-label">Your photo here</span>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span>Open to new projects</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <p class="section-label reveal">Selected Projects</p>
+    <h2 class="section-title reveal">My <em>Work</em></h2>
+    <p class="section-sub reveal">A mix of campaigns, copywriting, and content projects across different industries and formats.</p>
+
+    <div class="work-employers">
+    <!-- PayGround -->
+    <div class="work-employer">
+      <div class="work-employer-header">
+        <span class="work-employer-name">PayGround</span>
+        <div class="work-employer-line"></div>
+      </div>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-card-thumb thumb-1">✦</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Content Marketing</p>
+            <h3 class="work-card-title">Patient Payments Blog Post</h3>
+            <p class="work-card-desc">Wrote educational content covering patient payment solutions and healthcare billing trends.</p>
+            <a href="https://home.payground.com/blog/patient-payments/" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-2">◈</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Content Marketing</p>
+            <h3 class="work-card-title">EMS Blog Post</h3>
+            <p class="work-card-desc">Produced blog content focused on EMS billing and collections for a healthcare payments audience.</p>
+            <a href="https://home.payground.com/blog/ems-payground/" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-3">❋</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Video</p>
+            <h3 class="work-card-title">Video Podcast Production</h3>
+            <p class="work-card-desc">Managed production of a video podcast series covering topics in healthcare technology and payments.</p>
+            <a href="https://www.youtube.com/watch?v=MHvhWlV-xyk" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-4">◎</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">PR & Communications</p>
+            <h3 class="work-card-title">PR / Press Releases</h3>
+            <p class="work-card-desc">Drafted press releases and media materials to support product announcements and company news.</p>
+            <a href="https://www.prnewswire.com/news-releases/payground-appoints-joshua-cooper-to-accelerate-next-phase-of-innovation-302532413.html" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASU Enterprise Partners -->
+    <div class="work-employer">
+      <div class="work-employer-header">
+        <span class="work-employer-name">ASU Enterprise Partners</span>
+        <div class="work-employer-line"></div>
+      </div>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-card-thumb thumb-5">✿</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Fundraising Campaign</p>
+            <h3 class="work-card-title">Charitable Gift Annuity Campaign</h3>
+            <p class="work-card-desc">Designed and implemented a highly successful charitable gift annuity campaign from strategy through execution.</p>
+            <a href="https://www.asufoundation.org/charitable-gift-annuities.html" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-6">⬡</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Video</p>
+            <h3 class="work-card-title">My ASU Story</h3>
+            <p class="work-card-desc">Produced a donor story video highlighting personal connections to ASU to support fundraising efforts.</p>
+            <a href="https://www.youtube.com/watch?v=-RePtQ86djU" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-1">✦</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Video</p>
+            <h3 class="work-card-title">Sun Devil Gratitude Day</h3>
+            <p class="work-card-desc">Created video content for Sun Devil Gratitude Day, a university-wide donor appreciation campaign.</p>
+            <a href="https://www.youtube.com/watch?v=GmO-GM2Cjqc" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-2">◈</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Fundraising Campaign</p>
+            <h3 class="work-card-title">Gifts of Real Estate Campaign</h3>
+            <p class="work-card-desc">Developed a campaign to educate and engage donors about giving real estate as a philanthropic vehicle.</p>
+            <a href="https://www.asufoundation.org/gifts-of-real-estate.html" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-3">❋</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Fundraising Campaign</p>
+            <h3 class="work-card-title">Ways to Give Campaign</h3>
+            <p class="work-card-desc">Led a multi-channel campaign showcasing diverse giving options to broaden donor participation.</p>
+            <a href="https://www.asufoundation.org/resources/waystogive.html" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-4">◎</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Fundraising</p>
+            <h3 class="work-card-title">Fundraising for Mirabella at ASU</h3>
+            <p class="work-card-desc">Developed fundraising strategy and materials for Mirabella at ASU, a senior living community on campus.</p>
+            <a href="https://www.youtube.com/watch?v=s-mApVdQuNE" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Food for the Hungry -->
+    <div class="work-employer">
+      <div class="work-employer-header">
+        <span class="work-employer-name">Food for the Hungry</span>
+        <div class="work-employer-line"></div>
+      </div>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-card-thumb thumb-5">✿</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Video</p>
+            <h3 class="work-card-title">The Journey of a Sponsorship Letter</h3>
+            <p class="work-card-desc">Produced a video tracing the impact of donor sponsorship letters from creation to delivery overseas.</p>
+            <a href="https://www.youtube.com/watch?v=GmO-GM2Cjqc" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-6">⬡</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Video</p>
+            <h3 class="work-card-title">How Education Helps End Poverty</h3>
+            <p class="work-card-desc">Created a video exploring the link between access to education and long-term poverty reduction.</p>
+            <a href="https://www.youtube.com/watch?v=s-mApVdQuNE" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-1">✦</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Donor Communications</p>
+            <h3 class="work-card-title">Sponsor Communications Journey</h3>
+            <p class="work-card-desc">Built and implemented an end-to-end communications journey for child sponsors, improving engagement and retention.</p>
+            <a href="https://drive.google.com/open?id=1mpKohdg9V2gbpJRWCdtToic4vpExhOnB" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pink Coat, MD -->
+    <div class="work-employer">
+      <div class="work-employer-header">
+        <span class="work-employer-name">Pink Coat, MD</span>
+        <div class="work-employer-line"></div>
+      </div>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-card-thumb thumb-2">◈</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Social Media</p>
+            <h3 class="work-card-title">Social Media Management</h3>
+            <p class="work-card-desc">Managed organic social media presence across platforms, growing audience and engagement for a physician brand.</p>
+            <a href="https://www.instagram.com/pinkcoat_md/" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-3">❋</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Email Marketing</p>
+            <h3 class="work-card-title">Newsletter Redesign</h3>
+            <p class="work-card-desc">Redesigned the newsletter from the ground up, achieving a 50% open rate.</p>
+            <a href="https://archive.aweber.com/newsletter/awlist5629389/MTMwNTY1Mjg=/the-monthly-pink-coater-february-edition.htm" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-thumb thumb-4">◎</div>
+          <div class="work-card-body">
+            <p class="work-card-tag">Copywriting</p>
+            <h3 class="work-card-title">#1 Bestselling Ebook Launch</h3>
+            <p class="work-card-desc">Wrote and launched an ebook that reached #1 bestseller status across 8 Amazon categories.</p>
+            <a href="https://archive.aweber.com/newsletter/awlist5629389/MTE5OTg3Nzg=/we-hit-1.htm" target="_blank" class="work-card-link">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <p class="section-label reveal">Let's Talk</p>
+    <h2 class="section-title reveal">Get in <em>Touch</em></h2>
+    <p class="section-sub reveal">Interested in working together? Send me a note and I'll get back to you within 24 hours.</p>
+
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="contact-info-item">
+          <span class="contact-info-label">Email</span>
+          <span class="contact-info-value"><a href="/cdn-cgi/l/email-protection#9eedffecfff6ecb0ecebeaf2fbfaf9fbdef9f3fff7f2b0fdf1f3"><span class="__cf_email__" data-cfemail="5f2c3e2d3e372d712d2a2b333a3b383a1f38323e3633713c3032">[email&#160;protected]</span></a></span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">Location</span>
+          <span class="contact-info-value">New York, NY — Remote Friendly</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">LinkedIn</span>
+          <span class="contact-info-value"><a href="#">linkedin.com/in/janedoe</a></span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">Availability</span>
+          <span class="contact-info-value" style="color: #8fc98f;">Open to freelance & full-time</span>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your name" />
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="subject">What are you working on?</label>
+          <input type="text" id="subject" placeholder="Campaign, website copy, strategy..." />
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Tell me about your project..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Sarah Rutledge. All rights reserved.</p>
+    <div class="footer-logo">sr.</div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+ 
